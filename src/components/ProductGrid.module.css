@@ -1,30 +1,44 @@
-.section { margin-top: -80px; position: relative; scroll-margin-top: 76px; }
-.panel { background: var(--bg); border-radius: 26px; padding: 32px 28px 36px; box-shadow: 0 24px 50px -30px rgba(20, 41, 74, .45); }
+/* Bottom padding keeps the last row clear of the floating WhatsApp button. */
+.section { margin-top: -80px; padding-bottom: 72px; position: relative; scroll-margin-top: 76px; }
+.panel {
+  max-width: 1100px; margin-inline: auto;
+  background: var(--bg); border-radius: 26px; padding: 28px 24px 30px;
+  box-shadow: 0 24px 50px -30px rgba(20, 41, 74, .45);
+}
 .title { font-size: clamp(22px, 3vw, 30px); font-weight: 800; text-align: center; }
 .sub { text-align: center; color: var(--mute); margin-top: 8px; }
 
-/* 4 per row on desktop, 2 on mobile; an incomplete last row stays centered. */
+/* 5 columns ≥1200px, 4 on desktop, 3 on tablet, 2 on mobile; an incomplete last row stays centered. */
 .grid {
-  --gap: 16px; --cols: 4;
-  list-style: none; margin: 26px 0 0; padding: 0;
+  --gap: 14px; --cols: 5;
+  list-style: none; margin: 22px 0 0; padding: 0;
   display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap);
 }
 .item { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); display: flex; }
-@media (max-width: 719px) { .grid { --cols: 2; --gap: 12px; } .panel { padding: 24px 14px 26px; } }
+@media (max-width: 1199px) { .grid { --cols: 4; } }
+@media (max-width: 899px) { .grid { --cols: 3; } }
+@media (max-width: 599px) {
+  .grid { --cols: 2; --gap: 12px; }
+  .panel { padding: 22px 14px 24px; }
+}
 
+/* Height follows the content (~116px desktop, ~100px mobile). */
 .card {
-  flex: 1; aspect-ratio: 1 / 1; max-height: 230px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  background: var(--card); border: 1.5px solid transparent; border-radius: var(--radius);
+  flex: 1; min-height: 116px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 18px 12px;
+  background: var(--card); border: 1.5px solid transparent; border-radius: 12px;
   box-shadow: 0 1px 2px rgba(20, 41, 74, .06), 0 6px 18px -10px rgba(20, 41, 74, .25);
-  text-decoration: none; text-align: center; padding: 14px;
+  text-decoration: none; text-align: center;
   transition: border-color .15s, transform .15s, box-shadow .15s;
 }
 .card:hover { border-color: var(--steel); transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(20, 41, 74, .4); }
-.icon { width: 68px; height: 68px; border-radius: 50%; background: color-mix(in srgb, var(--steel) 12%, #fff); color: var(--navy); display: grid; place-items: center; }
-.name { font: 700 16.5px/1.25 var(--font-title); color: var(--ink); }
-@media (max-width: 719px) {
-  .card { max-height: none; }
-  .icon { width: 58px; height: 58px; }
-  .name { font-size: 15px; }
+.icon {
+  flex: none; width: 48px; height: 48px; border-radius: 50%;
+  background: color-mix(in srgb, var(--steel) 12%, #fff); color: var(--navy);
+  display: grid; place-items: center;
+}
+.name { font: 600 15px/1.25 var(--font-title); color: var(--ink); }
+@media (max-width: 599px) {
+  .card { min-height: 100px; padding: 12px 10px; }
 }
