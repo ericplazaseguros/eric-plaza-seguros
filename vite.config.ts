@@ -30,7 +30,7 @@ const securityMeta = (): Plugin => ({
   ],
 });
 
-// Published on GitHub Pages at https://sebasfontana03.github.io/eric-plaza-seguros/
+// Published on GitHub Pages at https://ericplazaseguros.github.io/eric-plaza-seguros/
 export default defineConfig({
   base: '/eric-plaza-seguros/',
   plugins: [
