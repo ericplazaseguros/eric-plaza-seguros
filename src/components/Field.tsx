@@ -1,6 +1,6 @@
 import type { FieldDef, Values } from '../data/types';
 import { PROVINCES, TUCUMAN_LOCALITIES } from '../data/locations';
-import { type Errors, phonePrefixKey, postalKeys, selectOptions, str } from '../lib/fields';
+import { type Errors, maxLength, phonePrefixKey, postalKeys, selectOptions, str } from '../lib/fields';
 import { PlanCard } from './PlanCard';
 import { SearchSelect } from './SearchSelect';
 import s from './Field.module.css';
@@ -91,9 +91,9 @@ export function Field({ field: f, values, errors, set }: Props) {
         <div className={wrap}>
           <Label htmlFor={fid(f.name)} field={f} />
           <div className={s.phone}>
-            <input className={`input ${s.prefix}`} aria-label="Prefijo del país" inputMode="tel" autoComplete="tel-country-code"
+            <input className={`input ${s.prefix}`} aria-label="Prefijo del país" inputMode="tel" autoComplete="tel-country-code" maxLength={5}
               value={str(values[pk]) || ''} onChange={e => set(pk, e.target.value)} />
-            <input id={fid(f.name)} className="input" type="tel" inputMode="tel" autoComplete="tel-national"
+            <input id={fid(f.name)} className="input" type="tel" inputMode="tel" autoComplete="tel-national" maxLength={maxLength(f)}
               placeholder={f.placeholder} value={str(v)} onChange={e => set(f.name, e.target.value)} {...aria} />
           </div>
           <p className={s.help}>Código de área sin 0 y número sin 15.</p>
@@ -139,7 +139,7 @@ export function Field({ field: f, values, errors, set }: Props) {
                   placeholder="Buscá tu localidad" invalid={!!locErr} describedBy={locErr ? eid(k.locality) : undefined}
                   onChange={x => set(k.locality, x)} />
               ) : (
-                <input id={fid(k.locality)} className="input" autoComplete="address-level2" value={str(values[k.locality])}
+                <input id={fid(k.locality)} className="input" autoComplete="address-level2" maxLength={120} value={str(values[k.locality])}
                   aria-invalid={locErr ? true : undefined} aria-describedby={locErr ? eid(k.locality) : undefined}
                   onChange={e => set(k.locality, e.target.value)} />
               )}
@@ -155,7 +155,7 @@ export function Field({ field: f, values, errors, set }: Props) {
       return (
         <div className={wrap}>
           <Label htmlFor={fid(f.name)} field={f} />
-          <textarea id={fid(f.name)} className="input" placeholder={f.placeholder} value={typeof v === 'string' ? v : ''}
+          <textarea id={fid(f.name)} className="input" placeholder={f.placeholder} maxLength={maxLength(f)} value={typeof v === 'string' ? v : ''}
             onChange={e => set(f.name, e.target.value)} {...aria} />
           <ErrorText k={f.name} errors={errors} />
         </div>
@@ -167,7 +167,7 @@ export function Field({ field: f, values, errors, set }: Props) {
       return (
         <div className={wrap}>
           <Label htmlFor={fid(f.name)} field={f} />
-          <input id={fid(f.name)} className="input" type={type} inputMode={inputMode} autoComplete={f.autoComplete}
+          <input id={fid(f.name)} className="input" type={type} inputMode={inputMode} autoComplete={f.autoComplete} maxLength={maxLength(f)}
             placeholder={f.placeholder} value={typeof v === 'string' ? v : ''} onChange={e => set(f.name, e.target.value)} {...aria} />
           <ErrorText k={f.name} errors={errors} />
         </div>

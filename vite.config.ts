@@ -1,12 +1,41 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+
+/**
+ * Content-Security-Policy as a <meta> tag (GitHub Pages cannot send HTTP headers).
+ * Production only: the dev server needs inline scripts for hot reload.
+ * Only our own scripts run; fonts come from Google Fonts; no forms post anywhere.
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com",
+  "manifest-src 'self'",
+  "worker-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+].join('; ');
+
+const securityMeta = (): Plugin => ({
+  name: 'security-meta',
+  apply: 'build',
+  transformIndexHtml: () => [
+    { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' },
+    { tag: 'meta', attrs: { name: 'referrer', content: 'strict-origin-when-cross-origin' }, injectTo: 'head-prepend' },
+  ],
+});
 
 // Published on GitHub Pages at https://sebasfontana03.github.io/eric-plaza-seguros/
 export default defineConfig({
   base: '/eric-plaza-seguros/',
   plugins: [
     react(),
+    securityMeta(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icons/logo.svg', 'icons/apple-touch-icon.png'],

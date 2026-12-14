@@ -42,8 +42,10 @@ export function validateField(f: FieldDef, values: Values): Errors {
   const s = str(v);
   switch (f.kind) {
     case 'number': {
-      const n = Number(s.replace(',', '.'));
-      if (!Number.isFinite(n)) return err('Ingresá un número.');
+      // Whole numbers; accepts Argentine thousands separators ("1.200").
+      const clean = s.replace(/\s/g, '');
+      if (!/^(\d+|\d{1,3}(\.\d{3})+)$/.test(clean)) return err('Ingresá un número entero, sin letras ni decimales.');
+      const n = Number(clean.replace(/\./g, ''));
       if (f.min != null && n < f.min) return err(`El mínimo es ${f.min}.`);
       if (f.max != null && n > f.max) return err(`El máximo es ${f.max}.`);
       break;
@@ -51,6 +53,13 @@ export function validateField(f: FieldDef, values: Values): Errors {
     case 'email':
       if (!EMAIL_RE.test(s)) return err('Revisá el email (ej.: nombre@gmail.com).');
       break;
+    case 'date': {
+      // Browsers without a date picker let people type anything: require a real YYYY-MM-DD date.
+      const [y, m, d] = s.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return err('Ingresá una fecha válida.');
+      break;
+    }
     case 'select':
       if (!f.allowCustom && !selectOptions(f, values).includes(s)) return err('Elegí una opción de la lista.');
       break;
@@ -72,6 +81,56 @@ export function initialValues(steps: StepDef[]): Values {
     if (f.kind === 'toggle') out[f.name] = f.options[0];
     if (f.kind === 'plans') out[f.name] = [];
     if (f.kind === 'phone') out[phonePrefixKey(f.name)] = '+54';
+  }
+  return out;
+}
+
+/** Longest text accepted per field: keeps the WhatsApp link well under URL limits. */
+export function maxLength(f: FieldDef): number {
+  switch (f.kind) {
+    case 'textarea': return 1000;
+    case 'number': return 9;
+    case 'phone': return 20;
+    case 'postal': return 8;
+    default: return 120;
+  }
+}
+
+/**
+ * Rebuilds a safe Values object from whatever was stored (sessionStorage can be stale, edited or corrupt):
+ * keeps only the product's own keys, with the right types, allowed options and bounded lengths.
+ */
+export function sanitizeValues(steps: StepDef[], raw: unknown): Values {
+  const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+  const text = (k: string, max: number) => (typeof src[k] === 'string' ? (src[k] as string).slice(0, max) : '');
+  const out = initialValues(steps);
+  for (const s of steps) for (const f of s.fields) {
+    const max = maxLength(f);
+    switch (f.kind) {
+      case 'plans': {
+        const allowed = new Set(f.options.map(o => o.value));
+        const arr = Array.isArray(src[f.name]) ? (src[f.name] as unknown[]) : [];
+        out[f.name] = [...new Set(arr.filter((x): x is string => typeof x === 'string' && allowed.has(x)))];
+        break;
+      }
+      case 'toggle':
+        if (typeof src[f.name] === 'string' && f.options.includes(src[f.name] as string)) out[f.name] = src[f.name] as string;
+        break;
+      case 'postal': {
+        const k = postalKeys(f.name);
+        out[f.name] = text(f.name, max);
+        out[k.unknown] = src[k.unknown] === '1' ? '1' : '';
+        out[k.province] = text(k.province, 120);
+        out[k.locality] = text(k.locality, 120);
+        break;
+      }
+      case 'phone':
+        out[f.name] = text(f.name, max);
+        out[phonePrefixKey(f.name)] = text(phonePrefixKey(f.name), 5) || '+54';
+        break;
+      default:
+        out[f.name] = text(f.name, max);
+    }
   }
   return out;
 }

@@ -23,3 +23,5 @@
 .footer { background: var(--navy2); color: #b7c4d8; padding: 36px 0 calc(var(--fab-space) + 16px); font-size: 14px; }
 .foot { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: center; }
 .foot b, .foot a { color: #fff; }
+
+.loading { min-height: 60vh; display: grid; place-items: center; color: var(--mute); }

@@ -106,6 +106,7 @@ export function SearchSelect({ id, value, options, onChange, placeholder, allowC
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
         autoComplete={autoComplete}
+        maxLength={120}
         placeholder={placeholder}
         disabled={disabled}
         value={query}

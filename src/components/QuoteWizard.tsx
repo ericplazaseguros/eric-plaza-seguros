@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { BUSINESS, waUrl } from '../data/business';
 import { contactStep } from '../data/products';
 import type { FieldDef, Product, StepDef, Values } from '../data/types';
-import { type Errors, initialValues, postalKeys, str, validateStep } from '../lib/fields';
+import { type Errors, initialValues, postalKeys, sanitizeValues, str, validateStep } from '../lib/fields';
 import { buildMessage } from '../lib/message';
 import { useSessionState } from '../lib/useSessionState';
 import { CompanyStrip } from './CompanyStrip';
@@ -31,9 +31,16 @@ export function QuoteWizard({ product }: { product: Product }) {
   const contactIndex = formSteps.length - 1;
   const summaryIndex = steps.length - 1;
 
-  const [state, setState] = useSessionState<WizardState>(`ep-cotizacion-${product.id}`, () => ({
-    step: 0, reached: 0, values: initialValues(formSteps),
-  }));
+  const [state, setState] = useSessionState<WizardState>(
+    `ep-cotizacion-${product.id}`,
+    () => ({ step: 0, reached: 0, values: initialValues(formSteps) }),
+    raw => {
+      const r = (raw && typeof raw === 'object' ? raw : {}) as Partial<Record<keyof WizardState, unknown>>;
+      const int = (x: unknown) => (typeof x === 'number' && Number.isInteger(x) ? x : 0);
+      const reached = Math.min(Math.max(int(r.reached), 0), summaryIndex);
+      return { step: Math.min(Math.max(int(r.step), 0), reached), reached, values: sanitizeValues(formSteps, r.values) };
+    },
+  );
   const { values } = state;
   const step = Math.min(state.step, summaryIndex);
   const current = steps[step];

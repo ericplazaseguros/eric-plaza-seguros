@@ -20,7 +20,13 @@ const digits = (min: number, max: number, label: string) => (v: string | string[
 
 const cuit = (v: string | string[]) => {
   const d = str(v).replace(/\D/g, '');
-  return d && d.length !== 11 ? 'El CUIT tiene 11 números.' : undefined;
+  if (!d) return undefined;
+  if (d.length !== 11) return 'El CUIT tiene 11 números.';
+  // Check digit (módulo 11), so a mistyped CUIT is caught before Eric gets it.
+  const sum = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2].reduce((acc, w, i) => acc + w * Number(d[i]), 0);
+  const check = 11 - (sum % 11);
+  const expected = check === 11 ? 0 : check === 10 ? 9 : check;
+  return expected === Number(d[10]) ? undefined : 'Revisá el CUIT: el último número no coincide.';
 };
 
 /** Marca → Año → Modelo → Versión, searchable and dependent on each other. */
