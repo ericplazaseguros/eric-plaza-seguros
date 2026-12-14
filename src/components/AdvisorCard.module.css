@@ -1,0 +1,24 @@
+.section { padding-top: 0; scroll-margin-top: 68px; }
+.card {
+  background: var(--navy); color: #fff; border-radius: 26px; padding: 36px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px 48px; align-items: center;
+}
+.id { display: flex; align-items: center; gap: 20px; }
+.kicker { display: block; color: var(--sky); font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.name { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
+.role { color: #c4d2e6; margin-top: 6px; font-size: 15px; }
+.points { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-row: span 2; }
+.points li { display: flex; gap: 14px; background: rgba(255, 255, 255, .07); border-radius: 16px; padding: 16px 18px; }
+.points svg { color: var(--sky); flex: none; margin-top: 2px; }
+.points b { display: block; margin-bottom: 2px; }
+.points p { color: #c4d2e6; font-size: 14.5px; }
+.points p b { color: #fff; font-size: 16px; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.place { display: inline-flex; align-items: center; gap: 8px; color: #c4d2e6; font-size: 15px; }
+@media (max-width: 860px) {
+  .card { grid-template-columns: minmax(0, 1fr); padding: 26px 20px; }
+  .points { grid-row: auto; }
+}
+@media (max-width: 420px) {
+  .id { flex-direction: column; align-items: flex-start; gap: 14px; }
+}

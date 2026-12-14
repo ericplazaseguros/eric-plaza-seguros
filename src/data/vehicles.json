@@ -1,0 +1,138 @@
+{
+  "_info": "Lista local de marcas y modelos más vendidos en Argentina. Reemplazable por una API: ver src/lib/vehicles.ts. 'hasta': null = se sigue vendiendo.",
+  "auto": [
+    { "marca": "Chevrolet", "modelos": [
+      { "modelo": "Onix", "desde": 2013, "hasta": null, "versiones": ["LS", "LT", "LTZ", "Premier", "RS"] },
+      { "modelo": "Onix Plus", "desde": 2020, "hasta": null, "versiones": ["LT", "LTZ", "Premier"] },
+      { "modelo": "Prisma", "desde": 2013, "hasta": 2019, "versiones": ["LS", "LT", "LTZ"] },
+      { "modelo": "Classic", "desde": 2010, "hasta": 2016, "versiones": ["LS", "LT"] },
+      { "modelo": "Cruze", "desde": 2016, "hasta": 2024, "versiones": ["LT", "LTZ", "Premier"] },
+      { "modelo": "Tracker", "desde": 2013, "hasta": null, "versiones": ["LT", "LTZ", "Premier", "RS"] },
+      { "modelo": "S10", "desde": 2012, "hasta": null, "versiones": ["LS", "LT", "LTZ", "High Country", "Z71"] }
+    ] },
+    { "marca": "Citroën", "modelos": [
+      { "modelo": "C3", "desde": 2010, "hasta": null, "versiones": ["Live", "Feel", "Shine"] },
+      { "modelo": "C3 Aircross", "desde": 2011, "hasta": null, "versiones": ["Feel", "Shine"] },
+      { "modelo": "C4 Cactus", "desde": 2018, "hasta": null, "versiones": ["Feel", "Shine"] },
+      { "modelo": "Berlingo", "desde": 2010, "hasta": null, "versiones": ["Business", "Multispace"] }
+    ] },
+    { "marca": "Fiat", "modelos": [
+      { "modelo": "Cronos", "desde": 2018, "hasta": null, "versiones": ["Like", "Drive", "Precision"] },
+      { "modelo": "Argo", "desde": 2017, "hasta": null, "versiones": ["Drive", "Precision", "HGT"] },
+      { "modelo": "Mobi", "desde": 2017, "hasta": null, "versiones": ["Easy", "Like", "Trekking"] },
+      { "modelo": "Pulse", "desde": 2022, "hasta": null, "versiones": ["Drive", "Audace", "Impetus", "Abarth"] },
+      { "modelo": "Fastback", "desde": 2023, "hasta": null, "versiones": ["Audace", "Impetus", "Abarth"] },
+      { "modelo": "Toro", "desde": 2016, "hasta": null, "versiones": ["Freedom", "Volcano", "Ultra", "Ranch"] },
+      { "modelo": "Strada", "desde": 2010, "hasta": null, "versiones": ["Endurance", "Freedom", "Volcano", "Ranch"] },
+      { "modelo": "Palio", "desde": 2010, "hasta": 2017, "versiones": ["Fire", "Attractive", "Essence"] },
+      { "modelo": "Siena", "desde": 2010, "hasta": 2018, "versiones": ["Fire", "EL", "Attractive"] }
+    ] },
+    { "marca": "Ford", "modelos": [
+      { "modelo": "Ranger", "desde": 2010, "hasta": null, "versiones": ["XL", "XLS", "XLT", "Limited", "Raptor"] },
+      { "modelo": "Territory", "desde": 2021, "hasta": null, "versiones": ["SEL", "Titanium"] },
+      { "modelo": "Maverick", "desde": 2022, "hasta": null, "versiones": ["XLT", "Lariat"] },
+      { "modelo": "EcoSport", "desde": 2010, "hasta": 2022, "versiones": ["S", "SE", "Titanium", "Storm"] },
+      { "modelo": "Ka", "desde": 2015, "hasta": 2021, "versiones": ["S", "SE", "SEL", "Freestyle"] },
+      { "modelo": "Fiesta", "desde": 2010, "hasta": 2019, "versiones": ["S", "SE", "Titanium"] },
+      { "modelo": "Focus", "desde": 2010, "hasta": 2019, "versiones": ["S", "SE", "Titanium"] }
+    ] },
+    { "marca": "Honda", "modelos": [
+      { "modelo": "HR-V", "desde": 2015, "hasta": null, "versiones": ["LX", "EX", "EXL"] },
+      { "modelo": "City", "desde": 2010, "hasta": null, "versiones": ["LX", "EX"] },
+      { "modelo": "Civic", "desde": 2010, "hasta": null, "versiones": ["EX", "EXL", "Si"] },
+      { "modelo": "Fit", "desde": 2010, "hasta": 2021, "versiones": ["LX", "EX"] }
+    ] },
+    { "marca": "Hyundai", "modelos": [
+      { "modelo": "Creta", "desde": 2017, "hasta": null, "versiones": ["Safety", "Premium", "Ultimate"] },
+      { "modelo": "HB20", "desde": 2019, "hasta": null, "versiones": ["Comfort", "Platinum"] },
+      { "modelo": "Tucson", "desde": 2010, "hasta": null, "versiones": ["GL", "GLS", "Premium"] }
+    ] },
+    { "marca": "Jeep", "modelos": [
+      { "modelo": "Renegade", "desde": 2016, "hasta": null, "versiones": ["Sport", "Longitude", "Trailhawk"] },
+      { "modelo": "Compass", "desde": 2017, "hasta": null, "versiones": ["Sport", "Longitude", "Limited", "Trailhawk"] },
+      { "modelo": "Commander", "desde": 2022, "hasta": null, "versiones": ["Limited", "Overland"] }
+    ] },
+    { "marca": "Nissan", "modelos": [
+      { "modelo": "Frontier", "desde": 2016, "hasta": null, "versiones": ["S", "XE", "LE", "X-Gear", "Pro-4X"] },
+      { "modelo": "Kicks", "desde": 2017, "hasta": null, "versiones": ["Sense", "Advance", "Exclusive"] },
+      { "modelo": "Versa", "desde": 2016, "hasta": null, "versiones": ["Sense", "Advance", "Exclusive"] },
+      { "modelo": "Sentra", "desde": 2010, "hasta": null, "versiones": ["Sense", "Advance", "Exclusive"] },
+      { "modelo": "March", "desde": 2011, "hasta": 2021, "versiones": ["Sense", "Advance"] }
+    ] },
+    { "marca": "Peugeot", "modelos": [
+      { "modelo": "208", "desde": 2013, "hasta": null, "versiones": ["Like", "Active", "Allure", "Feline", "GT"] },
+      { "modelo": "2008", "desde": 2016, "hasta": null, "versiones": ["Active", "Allure", "Feline", "GT"] },
+      { "modelo": "3008", "desde": 2010, "hasta": null, "versiones": ["Allure", "GT"] },
+      { "modelo": "308", "desde": 2012, "hasta": 2022, "versiones": ["Allure", "Feline", "GT"] },
+      { "modelo": "Partner", "desde": 2010, "hasta": null, "versiones": ["Confort", "Patagónica"] }
+    ] },
+    { "marca": "Renault", "modelos": [
+      { "modelo": "Sandero", "desde": 2010, "hasta": null, "versiones": ["Life", "Zen", "Intens"] },
+      { "modelo": "Stepway", "desde": 2010, "hasta": null, "versiones": ["Zen", "Intens"] },
+      { "modelo": "Logan", "desde": 2010, "hasta": null, "versiones": ["Life", "Zen", "Intens"] },
+      { "modelo": "Kwid", "desde": 2018, "hasta": null, "versiones": ["Life", "Zen", "Intens", "Outsider"] },
+      { "modelo": "Duster", "desde": 2011, "hasta": null, "versiones": ["Zen", "Intens", "Iconic"] },
+      { "modelo": "Kangoo", "desde": 2010, "hasta": null, "versiones": ["Confort", "Life", "Zen", "Stepway"] },
+      { "modelo": "Oroch", "desde": 2016, "hasta": null, "versiones": ["Emotion", "Outsider", "Iconic"] },
+      { "modelo": "Alaskan", "desde": 2020, "hasta": null, "versiones": ["Confort", "Emotion", "Iconic"] }
+    ] },
+    { "marca": "Toyota", "modelos": [
+      { "modelo": "Hilux", "desde": 2010, "hasta": null, "versiones": ["DX", "SR", "SRV", "SRX", "GR-Sport"] },
+      { "modelo": "Corolla", "desde": 2010, "hasta": null, "versiones": ["XLI", "XEI", "SEG", "Hybrid", "GR-Sport"] },
+      { "modelo": "Corolla Cross", "desde": 2021, "hasta": null, "versiones": ["XLI", "XEI", "SEG Hybrid", "GR-Sport"] },
+      { "modelo": "Yaris", "desde": 2018, "hasta": null, "versiones": ["XS", "XLS", "S"] },
+      { "modelo": "Etios", "desde": 2013, "hasta": 2022, "versiones": ["X", "XS", "XLS"] },
+      { "modelo": "SW4", "desde": 2010, "hasta": null, "versiones": ["SRV", "SRX", "Diamond", "GR-Sport"] }
+    ] },
+    { "marca": "Volkswagen", "modelos": [
+      { "modelo": "Gol Trend", "desde": 2010, "hasta": 2023, "versiones": ["Trendline", "Comfortline", "Highline"] },
+      { "modelo": "Polo", "desde": 2018, "hasta": null, "versiones": ["Track", "Trendline", "Comfortline", "Highline", "GTS"] },
+      { "modelo": "Virtus", "desde": 2018, "hasta": null, "versiones": ["Trendline", "Comfortline", "Highline", "Exclusive"] },
+      { "modelo": "Nivus", "desde": 2021, "hasta": null, "versiones": ["Comfortline", "Highline"] },
+      { "modelo": "T-Cross", "desde": 2020, "hasta": null, "versiones": ["Trendline", "Comfortline", "Highline"] },
+      { "modelo": "Taos", "desde": 2021, "hasta": null, "versiones": ["Comfortline", "Highline"] },
+      { "modelo": "Amarok", "desde": 2010, "hasta": null, "versiones": ["Trendline", "Comfortline", "Highline", "V6 Extreme"] }
+    ] }
+  ],
+  "moto": [
+    { "marca": "Bajaj", "modelos": [
+      { "modelo": "Rouser NS 160", "desde": 2016, "hasta": null, "versiones": ["Estándar"] },
+      { "modelo": "Rouser NS 200", "desde": 2013, "hasta": null, "versiones": ["Estándar", "FI ABS"] },
+      { "modelo": "Dominar 400", "desde": 2017, "hasta": null, "versiones": ["Estándar", "Touring"] }
+    ] },
+    { "marca": "Corven", "modelos": [
+      { "modelo": "Energy 110", "desde": 2010, "hasta": null, "versiones": ["Base", "Full"] },
+      { "modelo": "Triax 150", "desde": 2012, "hasta": null, "versiones": ["Estándar", "Touring"] },
+      { "modelo": "Hunter 150", "desde": 2010, "hasta": null, "versiones": ["Estándar", "RT"] }
+    ] },
+    { "marca": "Gilera", "modelos": [
+      { "modelo": "Smash 110", "desde": 2010, "hasta": null, "versiones": ["Base", "Full", "Tunning"] },
+      { "modelo": "VC 150", "desde": 2010, "hasta": null, "versiones": ["Strong", "Sport"] }
+    ] },
+    { "marca": "Honda", "modelos": [
+      { "modelo": "Wave 110", "desde": 2010, "hasta": null, "versiones": ["S", "S Full"] },
+      { "modelo": "Biz 125", "desde": 2010, "hasta": null, "versiones": ["Estándar"] },
+      { "modelo": "CG 150 Titan", "desde": 2010, "hasta": null, "versiones": ["Estándar", "ES"] },
+      { "modelo": "XR 150L", "desde": 2015, "hasta": null, "versiones": ["Estándar"] },
+      { "modelo": "CB 190R", "desde": 2016, "hasta": null, "versiones": ["Estándar", "Repsol"] },
+      { "modelo": "XR 250 Tornado", "desde": 2010, "hasta": null, "versiones": ["Estándar"] }
+    ] },
+    { "marca": "Motomel", "modelos": [
+      { "modelo": "Blitz 110", "desde": 2010, "hasta": null, "versiones": ["Base", "Full", "Tunning"] },
+      { "modelo": "S2 150", "desde": 2012, "hasta": null, "versiones": ["Estándar"] },
+      { "modelo": "Skua 150", "desde": 2010, "hasta": null, "versiones": ["Estándar", "Pro"] },
+      { "modelo": "Skua 250", "desde": 2010, "hasta": null, "versiones": ["Estándar", "Pro"] }
+    ] },
+    { "marca": "Yamaha", "modelos": [
+      { "modelo": "Crypton 110", "desde": 2010, "hasta": null, "versiones": ["Estándar"] },
+      { "modelo": "YBR 125", "desde": 2010, "hasta": null, "versiones": ["ED", "Full"] },
+      { "modelo": "XTZ 125", "desde": 2010, "hasta": null, "versiones": ["Estándar"] },
+      { "modelo": "FZ 25", "desde": 2018, "hasta": null, "versiones": ["Estándar"] },
+      { "modelo": "XTZ 250", "desde": 2010, "hasta": null, "versiones": ["Estándar", "ABS"] }
+    ] },
+    { "marca": "Zanella", "modelos": [
+      { "modelo": "ZB 110", "desde": 2010, "hasta": null, "versiones": ["Base", "Full"] },
+      { "modelo": "RX 150", "desde": 2010, "hasta": null, "versiones": ["Estándar"] }
+    ] }
+  ]
+}

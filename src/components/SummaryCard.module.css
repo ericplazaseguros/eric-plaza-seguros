@@ -1,0 +1,15 @@
+.card { border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card); }
+.block { padding: 18px 20px; }
+.block + .block { border-top: 1px solid var(--line); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.head h3 { font-size: 17px; }
+.edit { min-height: 44px; padding: 0 14px; font-size: 14px; }
+.rows { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+.rows div { display: flex; flex-direction: column; }
+.rows dt { font-size: 13px; color: var(--mute); }
+.rows dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; white-space: pre-line; }
+.empty { color: var(--mute); font-size: 14.5px; }
+@media (max-width: 560px) {
+  .block { padding: 16px; }
+  .rows { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,17 @@
+.card {
+  position: relative; display: flex; gap: 14px; align-items: flex-start;
+  min-height: 44px; padding: 18px; border-radius: 16px; cursor: pointer;
+  background: var(--card); border: 1.5px solid var(--line);
+  transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+.card:hover { border-color: var(--steel); }
+.checked { border-color: var(--steel2); background: color-mix(in srgb, var(--steel) 9%, var(--card)); box-shadow: 0 0 0 1px var(--steel2); }
+.input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.box {
+  flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 7px;
+  border: 2px solid #a8b2c0; background: var(--card); color: #fff; display: grid; place-items: center;
+}
+.checked .box { background: var(--steel2); border-color: var(--steel2); }
+.card:has(.input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.text b { display: block; font: 700 16px/1.3 var(--font-title); }
+.text small { display: block; margin-top: 4px; color: var(--mute); font-size: 14px; line-height: 1.45; }

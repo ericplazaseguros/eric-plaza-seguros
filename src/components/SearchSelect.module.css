@@ -1,0 +1,22 @@
+.box { position: relative; }
+.box :global(.input) { padding-right: 44px; text-overflow: ellipsis; }
+.box :global(.input:disabled) { background: var(--soft); color: var(--mute); cursor: not-allowed; }
+.toggle {
+  position: absolute; right: 2px; top: 2px; bottom: 2px; width: 42px;
+  display: grid; place-items: center; border: 0; background: transparent; color: var(--mute); cursor: pointer; border-radius: 10px;
+}
+.toggle:disabled { cursor: not-allowed; }
+.list {
+  position: absolute; z-index: 15; left: 0; right: 0; top: calc(100% + 6px);
+  margin: 0; padding: 6px; list-style: none;
+  max-height: 264px; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
+  box-shadow: 0 18px 40px -16px rgba(20, 41, 74, .35);
+}
+.option {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 44px; padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 16px;
+}
+.option[aria-selected='true'] { font-weight: 600; color: var(--steel2); }
+.active { background: color-mix(in srgb, var(--steel) 12%, var(--card)); }
+.empty { padding: 12px; color: var(--mute); font-size: 15px; }

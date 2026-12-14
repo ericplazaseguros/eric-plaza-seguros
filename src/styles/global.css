@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f3ec;          /* brand cream */
+  --card: #ffffff;
+  --soft: #ece7dc;
+  --ink: #14233b;
+  --mute: #5b6678;
+  --line: #ddd6c8;
+  --navy: #14294a;
+  --navy2: #0c1a30;
+  --steel: #3f6a9c;
+  --steel2: #2f5a8c;
+  --sky: #9fbde3;
+  --wa: #1faa59;          /* WhatsApp buttons only */
+  --wa2: #178a48;
+  --focus: #2f7be0;
+  --error: #c2362d;
+  --radius: 18px;
+  --fab-space: 96px;      /* room kept free for the floating WhatsApp button */
+  --font-title: Montserrat, Inter, system-ui, sans-serif;
+  --font-text: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-text); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.1; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+img, svg { display: block; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Buttons: 44px minimum touch target everywhere */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0;
+  font: 600 15.5px/1.2 var(--font-text); text-decoration: none; cursor: pointer; text-align: center;
+  transition: background-color .15s, box-shadow .15s, transform .15s;
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .55; cursor: not-allowed; }
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: #1d3a66; }
+.btn-light { background: #fff; color: var(--navy); }
+.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn-ghost:hover { background: var(--soft); }
+.btn-soft { background: var(--soft); color: var(--ink); }
+.btn-soft:hover { background: #e2dccf; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { background: var(--wa2); }
+.btn-sm { min-height: 44px; padding: 0 16px; font-size: 14.5px; }
+
+/* Form controls: 16px text so iOS does not zoom */
+.input {
+  width: 100%; min-height: 48px; padding: 10px 14px;
+  font: 16px/1.4 var(--font-text); color: var(--ink);
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea.input { min-height: 96px; resize: vertical; }
+.input::placeholder { color: #8b94a3; }
+.input:hover { border-color: #c9c0ae; }
+.input:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent); }
+.input[aria-invalid='true'] { border-color: var(--error); }
+.input[aria-invalid='true']:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--error) 22%, transparent); }
+
+.kicker { display: block; color: var(--steel2); font-weight: 600; font-size: 14px; letter-spacing: .02em; margin-bottom: 10px; }
+.section { padding: 64px 0; }
+.section-head { max-width: 680px; margin-bottom: 32px; }
+.section-head h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; }
+.section-head p { color: var(--mute); font-size: 17px; margin-top: 12px; }
+@media (max-width: 560px) { .section { padding: 48px 0; } }
