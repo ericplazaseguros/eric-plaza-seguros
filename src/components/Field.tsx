@@ -44,7 +44,9 @@ export function Field({ field: f, values, errors, set }: Props) {
           <div className={s.seg}>
             {f.options.map(o => (
               <label key={o} className={s.segItem}>
-                <input type="radio" name={fid(f.name)} value={o} checked={v === o} onChange={() => set(f.name, o)} />
+                {/* Every toggle is optional: clicking the chosen option again clears it. */}
+                <input type="radio" name={fid(f.name)} value={o} checked={v === o} onChange={() => set(f.name, o)}
+                  onClick={() => { if (v === o) set(f.name, ''); }} />
                 <span>{o}</span>
               </label>
             ))}
@@ -57,7 +59,7 @@ export function Field({ field: f, values, errors, set }: Props) {
       const selected = Array.isArray(v) ? v : [];
       return (
         <fieldset className={wrap} id={fid(f.name)} tabIndex={-1} aria-describedby={err ? eid(f.name) : undefined}>
-          <legend className={s.label}>Podés marcar más de una opción{f.required && <span className={s.req} aria-hidden="true"> *</span>}</legend>
+          <legend className={s.label}>Podés marcar más de una opción. Si no sabés cuál, dejalo en blanco y Eric te asesora.{f.required && <span className={s.req} aria-hidden="true"> *</span>}</legend>
           <div className={s.plans}>
             {f.options.map(o => (
               <PlanCard key={o.value} name={f.name} value={o.value} description={o.description}
@@ -126,14 +128,14 @@ export function Field({ field: f, values, errors, set }: Props) {
           <legend className={s.label}>¿Dónde está?</legend>
           <div className={s.grid}>
             <div className={s.field}>
-              <label className={s.label} htmlFor={fid(k.province)}>Provincia<span className={s.req} aria-hidden="true"> *</span></label>
+              <label className={s.label} htmlFor={fid(k.province)}>Provincia{f.required && <span className={s.req} aria-hidden="true"> *</span>}</label>
               <SearchSelect id={fid(k.province)} value={province} options={PROVINCES} placeholder="Buscá tu provincia"
                 invalid={!!provErr} describedBy={provErr ? eid(k.province) : undefined}
                 onChange={x => { set(k.province, x); if (x !== province) set(k.locality, ''); }} />
               <ErrorText k={k.province} errors={errors} />
             </div>
             <div className={s.field}>
-              <label className={s.label} htmlFor={fid(k.locality)}>Localidad<span className={s.req} aria-hidden="true"> *</span></label>
+              <label className={s.label} htmlFor={fid(k.locality)}>Localidad{f.required && <span className={s.req} aria-hidden="true"> *</span>}</label>
               {province === 'Tucumán' ? (
                 <SearchSelect id={fid(k.locality)} value={str(values[k.locality])} options={TUCUMAN_LOCALITIES} allowCustom
                   placeholder="Buscá tu localidad" invalid={!!locErr} describedBy={locErr ? eid(k.locality) : undefined}
@@ -156,7 +158,7 @@ export function Field({ field: f, values, errors, set }: Props) {
         <div className={wrap}>
           <Label htmlFor={fid(f.name)} field={f} />
           <textarea id={fid(f.name)} className="input" placeholder={f.placeholder} maxLength={maxLength(f)} value={typeof v === 'string' ? v : ''}
-            onChange={e => set(f.name, e.target.value)} {...aria} />
+            onChange={e => set(f.name, f.uppercase ? e.target.value.toUpperCase() : e.target.value)} {...aria} />
           <ErrorText k={f.name} errors={errors} />
         </div>
       );
@@ -168,7 +170,8 @@ export function Field({ field: f, values, errors, set }: Props) {
         <div className={wrap}>
           <Label htmlFor={fid(f.name)} field={f} />
           <input id={fid(f.name)} className="input" type={type} inputMode={inputMode} autoComplete={f.autoComplete} maxLength={maxLength(f)}
-            placeholder={f.placeholder} value={typeof v === 'string' ? v : ''} onChange={e => set(f.name, e.target.value)} {...aria} />
+            placeholder={f.placeholder} value={typeof v === 'string' ? v : ''}
+            onChange={e => set(f.name, f.kind === 'text' && f.uppercase ? e.target.value.toUpperCase() : e.target.value)} {...aria} />
           <ErrorText k={f.name} errors={errors} />
         </div>
       );

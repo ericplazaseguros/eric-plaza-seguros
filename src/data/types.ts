@@ -23,6 +23,8 @@ export type FieldDef =
       max?: number;
       inputMode?: 'text' | 'numeric' | 'decimal' | 'email' | 'tel';
       autoComplete?: string;
+      /** Store the text in capitals (e.g. license plates). */
+      uppercase?: boolean;
     })
   | (BaseField & {
       /** Searchable select (combobox). */
@@ -59,6 +61,4 @@ export interface Product {
   /** One of the five ramos. */
   group: string;
   steps: StepDef[];
-  /** Whether the contact step asks the birth date as required. Default: required. */
-  birthDate?: 'required' | 'optional';
 }

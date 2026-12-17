@@ -25,7 +25,7 @@ export function SummaryCard({ steps, values, onEdit }: { steps: StepDef[]; value
                   <div key={r.key}><dt>{r.label}</dt><dd>{r.value}</dd></div>
                 ))}
               </dl>
-            ) : <p className={s.empty}>Sin datos.</p>}
+            ) : <p className={s.empty}>Sin completar (es opcional).</p>}
           </section>
         );
       })}

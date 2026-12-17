@@ -25,7 +25,7 @@ function dependents(fields: FieldDef[], key: string): string[] {
 
 export function QuoteWizard({ product }: { product: Product }) {
   const navigate = useNavigate();
-  const formSteps = useMemo(() => [...product.steps, contactStep(product)], [product]);
+  const formSteps = useMemo(() => [...product.steps, contactStep()], [product]);
   const steps = useMemo(() => [...formSteps, SUMMARY], [formSteps]);
   const allFields = useMemo(() => formSteps.flatMap(st => st.fields), [formSteps]);
   const contactIndex = formSteps.length - 1;
@@ -157,6 +157,14 @@ export function QuoteWizard({ product }: { product: Product }) {
 
           {step < summaryIndex ? (
             <>
+              <p className={s.legend}>
+                <Icon name="info" size={20} />
+                {current.fields.some(f => f.required) ? (
+                  <span>Solo son obligatorios los campos con <span className={s.req} aria-hidden="true">*</span><span className="sr-only">asterisco</span>: <b>nombre, apellido y celular</b>. Todos los demás datos son opcionales.</span>
+                ) : (
+                  <span><b>Todos los datos de este paso son opcionales.</b> Completá los que tengas a mano: cuantos más datos, más precisa la cotización.</span>
+                )}
+              </p>
               <div className={s.grid}>
                 {current.fields.map(f => <Field key={f.name} field={f} values={values} errors={errors} set={set} />)}
               </div>

@@ -10,12 +10,11 @@ export const BUSINESS = {
 
 /** Names only: no official logos until their use is authorized. */
 export const COMPANIES = [
-  'San Cristóbal',
   'Sancor',
-  'Zurich',
-  'Rivadavia',
   'Mercantil Andina',
-  'Federación Patronal',
+  'Norte Seguros',
+  'Galicia Seguros',
+  'Triunfo Seguros',
 ] as const;
 
 export const waUrl = (text?: string) =>

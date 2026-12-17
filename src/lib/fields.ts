@@ -23,6 +23,7 @@ export function validateField(f: FieldDef, values: Values): Errors {
   if (f.kind === 'postal') {
     const k = postalKeys(f.name);
     if (values[k.unknown] === '1') {
+      if (!f.required) return {};
       const out: Errors = {};
       if (isEmpty(values[k.province])) out[k.province] = 'Elegí tu provincia.';
       if (isEmpty(values[k.locality])) out[k.locality] = 'Completá tu localidad.';
@@ -74,11 +75,11 @@ export function validateField(f: FieldDef, values: Values): Errors {
 export const validateStep = (step: StepDef, values: Values): Errors =>
   Object.assign({}, ...step.fields.map(f => validateField(f, values)));
 
-/** Default values: segmented toggles start on their first option, phones on +54. */
+/** Default values: nothing preselected (every choice is optional), phones on +54. */
 export function initialValues(steps: StepDef[]): Values {
   const out: Values = {};
   for (const s of steps) for (const f of s.fields) {
-    if (f.kind === 'toggle') out[f.name] = f.options[0];
+    if (f.kind === 'toggle') out[f.name] = '';
     if (f.kind === 'plans') out[f.name] = [];
     if (f.kind === 'phone') out[phonePrefixKey(f.name)] = '+54';
   }
